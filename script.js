@@ -120,6 +120,7 @@
 
   // ---------- Element references ----------
   const heroPhoto = $('hero-photo');
+  const heroPicture = $('hero-picture');
   const heroFallback = $('hero-fallback');
   const memoryGrid = $('memory-grid');
   const memoryCards = [...document.querySelectorAll('.memory-card[data-memory]')];
@@ -154,8 +155,13 @@
   const printPromiseBtn = $('print-promise');
   const startAgainBtn = $('start-again');
   const promiseStatus = $('promise-status');
+  const useSuggestedPromiseBtn = $('use-suggested-promise');
+  const copyFallback = $('copy-fallback');
+  const copyText = $('copy-text');
 
-  const state = { memoryId: null, action: '', when: '', family: '' };
+  const state = { memoryId: null, action: '', when: '', customizedPromise: '', timingPending: false };
+  let drawerOpener = null;
+  let copyRequest = 0;
 
   const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const prefersReducedMotion = () => reduceQuery.matches;
@@ -200,19 +206,26 @@
     }, opts || {}));
   }
 
-  let dialogConfetti = null;
-  function dialogBurst(el, opts) {
-    if (typeof window.confetti?.create !== 'function' || prefersReducedMotion()) return;
-    if (!dialogConfetti) {
-      dialogConfetti = window.confetti.create($('dialog-confetti'), { resize: true, disableForReducedMotion: true });
+  let confettiLoad;
+  function loadConfetti() {
+    if (!confettiLoad) {
+      confettiLoad = new Promise((resolve) => {
+        const script = document.createElement('script');
+        script.src = 'vendor/confetti.browser.js';
+        script.onload = resolve;
+        script.onerror = resolve;
+        document.head.appendChild(script);
+      });
     }
-    burst(el, opts, dialogConfetti);
+    return confettiLoad;
   }
 
-  // ---------- Hero photo fallback when the local photo is absent ----------
+  let dialogConfetti = null;
+
+  // ---------- Hero photo fallback ----------
   function showHeroFallback() {
-    if (heroPhoto) heroPhoto.hidden = true;
-    if (heroFallback) heroFallback.hidden = false;
+    heroPicture.hidden = true;
+    heroFallback.removeAttribute('hidden');
   }
   if (heroPhoto) {
     heroPhoto.addEventListener('error', showHeroFallback);
@@ -249,10 +262,11 @@
     });
   }
 
-  function selectFamily(badge, fromUser) {
+  const badgeTimers = new WeakMap();
+
+  function selectFamily(badge) {
     const id = badge.dataset.family;
     const name = FAMILIES[id];
-    state.family = id;
     root.dataset.family = id;
 
     badges.forEach((b) => b.setAttribute('aria-pressed', String(b === badge)));
@@ -267,11 +281,9 @@
     chipText.textContent = `${name} family`;
     chip.hidden = false;
 
-    if (!fromUser) return;
-
-    // Micro-animation (CSS) + spring bounce (confetti reserved for roulette & promise payoffs)
+    window.clearTimeout(badgeTimers.get(badge));
     badge.classList.add('is-playing');
-    window.setTimeout(() => badge.classList.remove('is-playing'), 1800);
+    badgeTimers.set(badge, window.setTimeout(() => badge.classList.remove('is-playing'), 1800));
 
     const coin = badge.querySelector('.badge-coin');
     springFrom(coin, { scale: 0.6, rotate: -25 });
@@ -279,7 +291,7 @@
     springFrom(chip, { scale: 0.4, y: 20 }, { duration: 0.8 });
   }
 
-  badges.forEach((badge) => badge.addEventListener('click', () => selectFamily(badge, true)));
+  badges.forEach((badge) => badge.addEventListener('click', () => selectFamily(badge)));
 
   // Hide the floating family chip while the Seven Families section or footer is in view
   const familiesSection = $('families');
@@ -294,7 +306,7 @@
         if (entry.target === footerEl) footerVisible = entry.isIntersecting;
       });
       syncChip();
-    }, { threshold: 0.12 });
+    }, { threshold: 0 });
     if (familiesSection) chipObserver.observe(familiesSection);
     if (footerEl) chipObserver.observe(footerEl);
   }
@@ -312,13 +324,16 @@
     return `I will ${cleanAction} ${cleanWhen}.`;
   }
 
-  function openMemory(memoryId) {
+  function openMemory(memoryId, opener) {
     const data = MEMORIES[memoryId];
     if (!data) return;
 
     state.memoryId = memoryId;
     state.action = '';
     state.when = '';
+    state.customizedPromise = '';
+    state.timingPending = false;
+    drawerOpener = opener;
 
     memoryCards.forEach((card) => {
       card.setAttribute('aria-pressed', String(card.dataset.memory === memoryId));
@@ -380,7 +395,7 @@
     promiseStage.hidden = true;
     customizeBox.hidden = true;
     toggleCustomizeBtn.setAttribute('aria-expanded', 'false');
-    promiseStatus.textContent = '';
+    updatePromiseActions();
 
     if (!stage.open) {
       stage.showModal();
@@ -396,8 +411,10 @@
 
   stage.addEventListener('close', () => {
     root.classList.remove('dialog-open');
-    memoryCards.forEach((card) => card.classList.remove('is-roulette'));
-    memoryGrid.classList.remove('is-roulette-on');
+    updatePromiseActions();
+    dialogConfetti?.reset();
+    drawerOpener?.focus();
+    drawerOpener = null;
   });
 
   // Tapping the dimmed backdrop closes the drawer
@@ -416,9 +433,7 @@
       if (tag) tag.textContent = isSelected ? 'Chosen ✓' : 'Pick this →';
     });
 
-    const wasHidden = whenStep.hidden;
     whenStep.hidden = false;
-    if (wasHidden) springFrom(whenStep, { y: 24, opacity: 0 }, { duration: 0.6, ease: 'back.out(1.6)' });
 
     // If the student already chose a time earlier, update their promise immediately
     if (state.when) {
@@ -433,14 +448,26 @@
     whenPills.forEach((pill) => pill.setAttribute('aria-pressed', String(pill === activePill)));
 
     if (whenValue === 'custom') {
+      state.timingPending = true;
+      updatePromiseActions();
       customTimeBox.hidden = false;
       customTimeInput.focus();
       return;
     }
 
     customTimeBox.hidden = true;
+    state.timingPending = false;
     state.when = whenValue;
     renderPromise(true);
+  }
+
+  function updatePromiseActions() {
+    copyRequest += 1;
+    copyFallback.hidden = true;
+    copyText.value = '';
+    copyPromiseBtn.disabled = state.timingPending;
+    printPromiseBtn.disabled = state.timingPending;
+    promiseStatus.textContent = state.timingPending ? 'Use your new time to finish your promise.' : '';
   }
 
   function renderPromise(shouldScroll) {
@@ -448,32 +475,39 @@
     if (!data || !state.action || !state.when) return;
 
     const wasHidden = promiseStage.hidden;
-    const sentence = buildPromiseText();
+    const sentence = state.customizedPromise || buildPromiseText();
     promiseStatement.textContent = sentence;
     promiseEdit.value = sentence;
+    useSuggestedPromiseBtn.hidden = !state.customizedPromise;
     promiseReflect.textContent = data.reflect;
-    promiseStatus.textContent = '';
+    updatePromiseActions();
     promiseStage.hidden = false;
 
     if (shouldScroll) {
       promiseStage.scrollIntoView({ behavior: scrollBehavior(), block: 'nearest' });
     }
-    if (wasHidden) {
-      springFrom(promiseStage, { y: 36, scale: 0.94, opacity: 0 }, { duration: 0.8, ease: 'back.out(1.7)' });
-      window.setTimeout(() => dialogBurst(promiseStage.querySelector('.promise-card'), { particleCount: 70, spread: 70, startVelocity: 34, origin: { x: 0.5, y: 0.7 } }), 250);
+    if (wasHidden && !prefersReducedMotion()) {
+      const memory = state.memoryId;
+      const opener = drawerOpener;
+      loadConfetti().then(() => {
+        if (!stage.open || drawerOpener !== opener || state.memoryId !== memory ||
+            promiseStage.hidden || prefersReducedMotion() || typeof window.confetti?.create !== 'function') return;
+        dialogConfetti ||= window.confetti.create($('dialog-confetti'), { resize: true, disableForReducedMotion: true });
+        burst(promiseStage, { particleCount: 70, ticks: 110, spread: 70, startVelocity: 34, origin: { x: 0.5, y: 0.7 } }, dialogConfetti);
+      });
     }
   }
 
-  // Wire up the 8 camp memory cards
   memoryCards.forEach((card) => {
-    card.addEventListener('click', () => openMemory(card.dataset.memory));
+    card.addEventListener('click', () => {
+      cancelRoulette();
+      openMemory(card.dataset.memory, card);
+    });
   });
 
-  // Return to memory grid
   changeMemoryBtn.addEventListener('click', () => {
-    const currentCard = memoryCards.find((c) => c.dataset.memory === state.memoryId) || memoryCards[0];
+    drawerOpener = memoryCards.find((card) => card.dataset.memory === state.memoryId);
     closeDrawer();
-    if (currentCard) currentCard.focus({ preventScroll: true });
   });
 
   // Wire up timing pills
@@ -487,6 +521,7 @@
       customTimeInput.focus();
       return;
     }
+    state.timingPending = false;
     state.when = val;
     renderPromise(true);
   }
@@ -508,26 +543,33 @@
   });
 
   promiseEdit.addEventListener('input', () => {
-    const cleaned = promiseEdit.value.trim();
-    promiseStatement.textContent = cleaned || buildPromiseText();
-    promiseStatus.textContent = '';
+    state.customizedPromise = promiseEdit.value.trim();
+    promiseStatement.textContent = state.customizedPromise || buildPromiseText();
+    useSuggestedPromiseBtn.hidden = !state.customizedPromise;
+    updatePromiseActions();
   });
 
-  // Copy, Print, Start again
+  useSuggestedPromiseBtn.addEventListener('click', () => {
+    state.customizedPromise = '';
+    renderPromise(false);
+    promiseEdit.focus();
+  });
+
   copyPromiseBtn.addEventListener('click', async () => {
     const text = `${promiseStatement.textContent}\nReflect: ${promiseReflect.textContent}`;
+    const request = ++copyRequest;
     try {
       await navigator.clipboard.writeText(text);
-      promiseStatus.textContent = 'Copied! Write it in your SMILE journal or paste it in your notes.';
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(promiseStatement);
-      const sel = window.getSelection();
-      if (sel) {
-        sel.removeAllRanges();
-        sel.addRange(range);
+      if (stage.open && request === copyRequest) {
+        promiseStatus.textContent = 'Copied! Write it in your SMILE journal or paste it in your notes.';
       }
-      promiseStatus.textContent = 'Promise selected — press Ctrl+C (or Cmd+C) to copy.';
+    } catch {
+      if (!stage.open || request !== copyRequest) return;
+      copyText.value = text;
+      copyFallback.hidden = false;
+      promiseStatus.textContent = 'Touch and hold the text to copy it, or press Ctrl+C (Cmd+C on a Mac).';
+      copyText.focus();
+      copyText.select();
     }
   });
 
@@ -537,83 +579,98 @@
     state.memoryId = null;
     state.action = '';
     state.when = '';
+    state.customizedPromise = '';
+    state.timingPending = false;
     memoryCards.forEach((card) => card.setAttribute('aria-pressed', 'false'));
+    drawerOpener = memoryCards[0];
     closeDrawer();
-    $('memories').scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-    if (memoryCards[0]) memoryCards[0].focus({ preventScroll: true });
   });
 
   // =========================================================
   // SURPRISE MEMORY ROULETTE
   // =========================================================
   let lastSurpriseId = '';
-  let rouletteRunning = false;
-  surpriseBtn.hidden = false;
+  let roulette = null;
 
-  function clearRoulette() {
+  function cancelRoulette() {
+    if (!roulette) return;
+    window.clearTimeout(roulette.timer);
+    if (roulette.celebrating) window.confetti?.reset?.();
+    roulette = null;
+    surpriseBtn.removeAttribute('aria-disabled');
+    rouletteStatus.textContent = '';
     memoryCards.forEach((card) => card.classList.remove('is-roulette'));
     memoryGrid.classList.remove('is-roulette-on');
   }
 
+  function finishRoulette() {
+    const target = roulette.target;
+    cancelRoulette();
+    lastSurpriseId = target.dataset.memory;
+    rouletteStatus.textContent = `Surprise! ${MEMORIES[lastSurpriseId].title}.`;
+    openMemory(lastSurpriseId, surpriseBtn);
+  }
+
   surpriseBtn.addEventListener('click', () => {
-    if (rouletteRunning) return;
+    if (roulette) return;
 
-    const ids = memoryCards.map((c) => c.dataset.memory);
-    const pool = ids.filter((id) => id !== lastSurpriseId);
-    const targetId = pool[Math.floor(Math.random() * pool.length)] || ids[0];
-    lastSurpriseId = targetId;
-    const targetCard = memoryCards.find((c) => c.dataset.memory === targetId);
-
+    const choices = memoryCards.filter((card) => card.dataset.memory !== lastSurpriseId);
+    const target = choices[Math.floor(Math.random() * choices.length)] || memoryCards[0];
+    const spin = { target, timer: 0, celebrating: false };
+    roulette = spin;
     if (prefersReducedMotion()) {
-      rouletteStatus.textContent = `Surprise! ${MEMORIES[targetId].title}.`;
-      openMemory(targetId);
+      finishRoulette();
       return;
     }
 
-    rouletteRunning = true;
-    surpriseBtn.disabled = true;
+    surpriseBtn.setAttribute('aria-disabled', 'true');
     rouletteStatus.textContent = 'Picking a surprise memory…';
+    const confettiReady = loadConfetti();
 
     const gridRect = memoryGrid.getBoundingClientRect();
     if (gridRect.top < 90 || gridRect.bottom > window.innerHeight) {
-      memoryGrid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      memoryGrid.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
     }
     memoryGrid.classList.add('is-roulette-on');
 
-    const total = ids.length;
-    const targetIdx = ids.indexOf(targetId);
-    let idx = Math.floor(Math.random() * total);
-    const steps = total * 2 + ((targetIdx - idx + total) % total); // always lands exactly on the target
+    const total = memoryCards.length;
+    let index = Math.floor(Math.random() * total);
+    const steps = total + (memoryCards.indexOf(target) - index + total) % total;
     let step = 0;
 
-    const tick = () => {
+    function tick() {
       memoryCards.forEach((card) => card.classList.remove('is-roulette'));
-      memoryCards[idx].classList.add('is-roulette');
+      memoryCards[index].classList.add('is-roulette');
 
-      if (step >= steps) {
-        land();
+      if (step === steps) {
+        rouletteStatus.textContent = `Landed on ${MEMORIES[target.dataset.memory].title}!`;
+        confettiReady.then(() => {
+          if (roulette !== spin || prefersReducedMotion()) return;
+          spin.celebrating = true;
+          burst(target, { particleCount: 85, ticks: 85, spread: 100, startVelocity: 40 });
+        });
+        spin.timer = window.setTimeout(finishRoulette, 600);
         return;
       }
-      idx = (idx + 1) % total;
+      index = (index + 1) % total;
       step += 1;
-      const t = step / steps;
-      window.setTimeout(tick, 55 + Math.pow(t, 2.6) * 340); // starts fast, slows to a stop
-    };
-
-    const land = () => {
-      rouletteStatus.textContent = `Landed on ${MEMORIES[targetId].title}!`;
-      burst(targetCard, { particleCount: 130, spread: 100, startVelocity: 48 });
-      window.setTimeout(() => burst(targetCard, { particleCount: 60, spread: 140, startVelocity: 30, scalar: 0.9 }), 220);
-      window.setTimeout(() => {
-        openMemory(targetId);
-        clearRoulette();
-        rouletteRunning = false;
-        surpriseBtn.disabled = false;
-      }, 950);
-    };
+      spin.timer = window.setTimeout(tick, 60 + Math.pow(step / steps, 2.6) * 200);
+    }
 
     tick();
   });
+
+  reduceQuery.addEventListener('change', () => {
+    if (!prefersReducedMotion()) return;
+    if (roulette) finishRoulette();
+    dialogConfetti?.reset();
+  });
+
+  if (typeof stage.showModal === 'function') {
+    memoryGrid.hidden = false;
+    surpriseBtn.hidden = false;
+    $('memory-fallback').hidden = true;
+  }
 
   // =========================================================
   // NAV: animated active pill that follows the page section
@@ -747,8 +804,8 @@
       e.className = 'ember';
       e.style.setProperty('--x', `${4 + Math.random() * 92}%`);
       e.style.setProperty('--s', `${3 + Math.random() * 5}px`);
-      e.style.setProperty('--d', `${4 + Math.random() * 4}s`);
-      e.style.setProperty('--dl', `${-Math.random() * 8}s`);
+      e.style.setProperty('--d', `${3 + Math.random() * 2}s`);
+      e.style.setProperty('--dl', `${-Math.random() * 2}s`);
       e.style.setProperty('--dx', `${(Math.random() - 0.5) * 90}px`);
       host.appendChild(e);
     }
@@ -758,7 +815,7 @@
   // MOTION (GSAP + ScrollTrigger) — progressive enhancement
   // =========================================================
   function heroIntro(g) {
-    const sprung = [...document.querySelectorAll('.hero-chip, .hero-lead, .hero-prompt p, .hero-actions .btn, .hero-tagline')];
+    const sprung = [...document.querySelectorAll('.hero-chip, .hero-lead, .hero-prompt, .hero-tagline')];
     sprung.forEach((el) => el.classList.add('is-animating'));
 
     const tl = g.timeline({ defaults: { ease: 'back.out(1.8)' } });
@@ -773,28 +830,25 @@
         ease: 'elastic.out(1, 0.6)'
       }, '-=0.3')
       .from('.hero-lead', { opacity: 0, y: 30, duration: 0.7 }, '-=0.7')
-      .from('.hero-prompt p', { opacity: 0, y: 18, duration: 0.6, stagger: 0.1 }, '-=0.45')
-      .from('.hero-actions .btn', { opacity: 0, scale: 0.5, duration: 0.9, ease: 'elastic.out(1, 0.5)' }, '-=0.35')
+      .from('.hero-prompt', { y: 10, duration: 0.5 }, '-=0.45')
       .from('.hero-tagline', { opacity: 0, y: 12, duration: 0.6 }, '-=0.5')
-      .from('#polaroid', { opacity: 0, y: 130, rotation: 16, scale: 0.7, duration: 1.2, ease: 'back.out(1.5)' }, 0.25)
+      .from('#polaroid-stage', { y: 24, duration: 1.2, ease: 'back.out(1.5)' }, 0.25)
       .from('.tape', { scaleX: 0, duration: 0.45, stagger: 0.12, ease: 'back.out(2.4)' }, '-=0.6');
 
     tl.eventCallback('onComplete', () => {
       sprung.forEach((el) => el.classList.remove('is-animating'));
       g.set(sprung, { clearProps: 'transform,opacity' });
       g.set('.hero-title .word', { clearProps: 'transform,opacity' });
-      initPolaroid(g);
     });
   }
 
-  function initPolaroid(g) {
+  function initPolaroid(g, context) {
     const stageEl = $('polaroid-stage');
     const card = $('polaroid');
     if (!stageEl || !card) return;
 
-    // Gentle idle float
-    g.to(stageEl, { y: -10, duration: 3.2, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-
+    const listeners = new AbortController();
+    const { signal } = listeners;
     const rotX = g.quickTo(card, 'rotationX', { duration: 0.5, ease: 'power3.out' });
     const rotY = g.quickTo(card, 'rotationY', { duration: 0.5, ease: 'power3.out' });
     const rotZ = g.quickTo(card, 'rotation', { duration: 0.6, ease: 'power3.out' });
@@ -811,24 +865,26 @@
       rotZ(-3 + px * 4);
       scaleX(1.04);
       scaleY(1.04);
-    });
+    }, { signal });
     stageEl.addEventListener('pointerleave', () => {
       rotX(0); rotY(0); rotZ(-3); scaleX(1); scaleY(1);
-    });
+    }, { signal });
 
-    // Touch: a little wobble when tapped
-    card.addEventListener('pointerdown', (e) => {
+    context.add('wobblePolaroid', (e) => {
       if (e.pointerType !== 'touch') return;
       g.timeline()
-        .to(card, { rotation: 2, duration: 0.12, ease: 'power2.out' })
+        .to(card, { rotation: 2, duration: 0.12, ease: 'power2.out', overwrite: 'auto' })
         .to(card, { rotation: -6, duration: 0.12, ease: 'power2.inOut' })
         .to(card, { rotation: -3, duration: 0.7, ease: 'elastic.out(1, 0.3)' });
     });
+    card.addEventListener('pointerdown', context.wobblePolaroid, { signal });
+    return () => listeners.abort();
   }
 
   function scrollMotion(g) {
     // Generic section reveals
     g.utils.toArray('[data-reveal]').forEach((el) => {
+      if (el.matches('details') || el.querySelector('a, button, summary')) return;
       const pop = el.dataset.reveal === 'pop';
       el.classList.add('is-animating');
       g.from(el, {
@@ -864,38 +920,6 @@
       });
     }
 
-    // Memory deck: staggered spring-in
-    const items = g.utils.toArray('.memory-item');
-    g.set(items, { opacity: 0, y: 80, scale: 0.8 });
-    window.ScrollTrigger.batch(items, {
-      start: 'top 94%',
-      once: true,
-      onEnter: (batch) => g.to(batch, {
-        opacity: 1, y: 0, scale: 1,
-        duration: 0.85,
-        stagger: 0.09,
-        ease: 'back.out(1.7)',
-        overwrite: true,
-        clearProps: 'transform,opacity'
-      })
-    });
-
-    // Road to Reunion: stones pop in and light up in order
-    if (stones) {
-      const stoneItems = g.utils.toArray('.stone-item');
-      stones.classList.add('is-live');
-      g.set(stoneItems, { opacity: 0, scale: 0.3, y: 50 });
-      window.ScrollTrigger.create({
-        trigger: stones,
-        start: 'top 82%',
-        once: true,
-        onEnter: () => {
-          g.to(stoneItems, { opacity: 1, scale: 1, y: 0, duration: 0.8, stagger: 0.18, ease: 'back.out(2.2)', clearProps: 'transform,opacity' });
-          stoneBtns.forEach((s, i) => g.delayedCall(0.5 + i * 0.32, () => s.classList.add('is-lit')));
-        }
-      });
-    }
-
     const camp = $('campfire-banner');
     if (camp) {
       camp.classList.add('is-animating');
@@ -926,11 +950,16 @@
 
     const mm = g.matchMedia();
 
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    mm.add('(prefers-reduced-motion: no-preference)', (context) => {
       layoutTrail();
       heroIntro(g);
       if (ST) scrollMotion(g);
       else showFullTrail();
+      const stopPolaroid = initPolaroid(g, context);
+      return () => {
+        stopPolaroid?.();
+        document.querySelectorAll('.is-animating').forEach((el) => el.classList.remove('is-animating'));
+      };
     });
 
     mm.add('(prefers-reduced-motion: reduce)', () => {
