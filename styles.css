@@ -113,6 +113,18 @@ p {
   display: none !important;
 }
 
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
 .svg-sprite {
   position: absolute;
   width: 0;
@@ -341,16 +353,38 @@ p {
 }
 
 .hero-tagline {
-  margin-top: 12px;
-  font-size: 1.15rem;
+  margin-top: 16px;
+  font-size: 0.95rem;
   font-weight: 800;
-  color: #fff4cf;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #dce8de;
 }
 
 .hero-lead {
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   color: #e4ede4;
-  margin: 14px 0 26px;
+  margin: 14px 0 18px;
+}
+
+.hero-prompt {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border-left: 4px solid var(--gold);
+  background: rgb(255 250 240 / 0.08);
+  border-radius: 0 12px 12px 0;
+}
+
+.hero-prompt p {
+  font-size: 1.02rem;
+  line-height: 1.45;
+  color: #f3f7f2;
+}
+
+.hero-prompt .hero-question {
+  margin-top: 6px;
+  font-size: 1.16rem;
+  color: var(--gold);
 }
 
 .hero-media {
@@ -360,14 +394,18 @@ p {
   box-shadow: 0 20px 46px rgb(0 0 0 / 0.32);
 }
 
-.hero-photo,
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 13px;
+}
+
 .hero-fallback {
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
-  object-position: center 42%;
   border-radius: 13px;
 }
 
@@ -443,51 +481,157 @@ p {
   color: var(--forest);
 }
 
-/* 2. SIMPLE 3-STEP STRIP */
-.steps-band {
+/* 2. YOUR SMILE MISSION */
+.mission-section {
   background: var(--cream);
-  padding: 36px 0 18px;
+  padding: 48px 0 36px;
+}
+
+.mission-intro {
+  text-align: center;
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.mission-lead {
+  margin: 12px auto 0;
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.mission-sub {
+  margin: 8px auto 0;
+  font-size: 1rem;
+  color: var(--muted);
+}
+
+.mission-pillars {
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pillar-card {
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 22px 20px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillar-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--sage-light);
+  color: var(--forest);
+}
+
+.pillar-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.pillar-card h3 {
+  font-size: 1.22rem;
+}
+
+.pillar-card p {
+  font-size: 0.96rem;
+  color: var(--muted);
+}
+
+.mission-closing {
+  margin: 22px auto 0;
+  text-align: center;
+  font-size: 1.04rem;
+  font-weight: 750;
+  color: var(--forest);
+  max-width: 56ch;
+}
+
+/* 3. CLEAR 4-STEP STUDENT INSTRUCTIONS */
+.steps-band {
+  background: var(--linen);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 42px 0;
+}
+
+.steps-heading {
+  text-align: center;
+  font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+  margin-bottom: 22px;
 }
 
 .step-cards {
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
 }
 
 .step-card {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  gap: 8px;
   background: var(--paper);
   border: 1.5px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 18px 20px;
+  padding: 20px 18px;
   box-shadow: var(--shadow);
+}
+
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2px;
 }
 
 .step-num {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 38px;
+  height: 38px;
   flex: none;
   border-radius: 50%;
   background: var(--forest);
   color: var(--gold);
   font-weight: 900;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
-.step-card h2 {
-  font-size: 1.2rem;
-  margin-bottom: 2px;
+.step-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--sage-light);
+  color: var(--forest);
+}
+
+.step-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.step-card h3 {
+  font-size: 1.12rem;
 }
 
 .step-card p {
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   color: var(--muted);
 }
 
@@ -654,7 +798,25 @@ p {
 }
 
 .fact-learn p:last-child {
-  font-weight: 700;
+  font-weight: 650;
+  color: var(--forest);
+}
+
+.why-box {
+  background: #fffcf0;
+  border: 1.5px solid #e8dab0;
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+}
+
+.why-box p {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.takeaway-line {
+  margin-top: 8px;
+  font-weight: 850;
   color: var(--forest);
 }
 
@@ -824,9 +986,15 @@ p {
   resize: vertical;
 }
 
+.promise-grow-line {
+  margin-top: 16px;
+  font-size: 1.02rem;
+  color: var(--forest);
+}
+
 .promise-journal-note {
-  margin-top: 14px;
-  font-size: 0.95rem;
+  margin-top: 6px;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--green);
 }
@@ -1082,22 +1250,24 @@ p {
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: 12px;
-  padding: 14px 16px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 
 .partner-card h3 {
   font-size: 1rem;
-  margin-bottom: 4px;
 }
 
 .partner-card p {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   color: var(--muted);
 }
 
-.partner-status {
-  font-weight: 700;
-  color: var(--green);
+.partner-link {
+  margin-top: 4px;
 }
 
 .site-footer {
@@ -1123,6 +1293,10 @@ p {
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .step-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .memory-grid {
@@ -1155,6 +1329,7 @@ p {
     padding: 32px 0 34px;
   }
 
+  .mission-pillars,
   .step-cards,
   .lesson-facts,
   .secondary-grid,

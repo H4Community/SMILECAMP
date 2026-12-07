@@ -13,6 +13,8 @@
       accent: '#b84c20',
       remember: 'You met your SMILE family, played the Shoulder Name Game and sat with someone new during meal challenges.',
       learn: 'Everyone deserves to feel welcome and included.',
+      why: 'One friendly hello can turn a lonely hallway or lunch table into a place where someone feels like they belong.',
+      takeaway: '',
       activities: [
         { label: 'Invite someone new to sit with you', action: 'invite someone new to sit with me' },
         { label: 'Ask someone to join your game or group', action: 'ask someone to join our game or group' },
@@ -27,6 +29,8 @@
       accent: '#1a5f80',
       remember: 'You balanced straws together in the Straw Web and moved as one team holding the rope during Rope Orienteering.',
       learn: 'Great teams listen first and give everyone a chance to help.',
+      why: 'School projects, teams and games feel better when every voice counts — not just the loudest one.',
+      takeaway: '',
       activities: [
         { label: 'Ask for someone’s idea before sharing yours', action: 'ask for someone else’s idea before sharing mine' },
         { label: 'Make sure everyone in your group gets a turn', action: 'make sure everyone in my group gets a turn' },
@@ -41,6 +45,8 @@
       accent: '#24683b',
       remember: 'You guided a blindfolded partner and group outdoors using calm, clear words on the Trust Walk.',
       learn: 'Trust grows when our words and actions match.',
+      why: 'Community starts when people know they can count on you to be honest, kind and reliable.',
+      takeaway: '',
       activities: [
         { label: 'Keep a promise you make to someone', action: 'keep a promise I make to someone' },
         { label: 'Walk away from gossip and protect a friend’s privacy', action: 'walk away from gossip and protect a friend’s privacy' },
@@ -55,6 +61,8 @@
       accent: '#8f5e0c',
       remember: 'You traced your silhouette with a flashlight, wrote your “I AM” strengths inside and read the love your family wrote outside.',
       learn: 'You have real gifts and inner beauty — and others do too.',
+      why: 'Many classmates doubt themselves. Pointing out one real strength can stick with someone all week.',
+      takeaway: '',
       activities: [
         { label: 'Tell someone one real strength you notice in them', action: 'tell someone one real strength I notice in them' },
         { label: 'Write 3 strengths about yourself in your SMILE journal', action: 'write three strengths about myself in my SMILE journal' },
@@ -69,6 +77,8 @@
       accent: '#5a3b8c',
       remember: 'You watched how one brave person joining in turned a solo dancer into a whole movement in First Follower.',
       learn: 'Leaders use their influence to lift other people up.',
+      why: 'You don’t need a title to lead — being the first person to back up something positive gives others courage.',
+      takeaway: '',
       activities: [
         { label: 'Let someone else pick, speak or lead', action: 'let someone else pick, speak or lead' },
         { label: 'Be the first to back up a classmate’s good idea', action: 'be the first person to back up a classmate’s good idea' },
@@ -76,19 +86,21 @@
       ],
       reflect: 'How did sharing the spotlight change the mood of the group?'
     },
-    unity: {
-      title: 'Cross the Line / Talent Show',
+    molecules: {
+      title: 'Molecules',
       bg: '#e3f6f2',
       border: '#a3d9ce',
       accent: '#166659',
-      remember: 'You celebrated differences in Cross the Line, cheered at the Talent Show and connected everyone with the Yarn Web.',
-      learn: 'Our differences make us stronger when everyone belongs.',
+      remember: 'Remember playing Molecules? We had to form groups. Sometimes people were included, and sometimes people were left out.',
+      learn: 'We play Molecules every day. Think about lunchtime, recess, group projects and hanging out with friends. Every time we choose who gets to join us, we can either include someone or leave them out. A community grows when we make room for others.',
+      why: 'Nobody likes feeling left out. You have the power to help someone feel like they belong.',
+      takeaway: 'Don’t leave people out. Bring people in.',
       activities: [
-        { label: 'Introduce two people who don’t usually hang out', action: 'introduce two people who do not usually hang out' },
-        { label: 'Ask a teacher about a fun group movement break', action: 'ask a teacher about a fun group movement break' },
-        { label: 'Share a SMILE lesson with someone who didn’t go', action: 'share a SMILE lesson with someone who did not go to camp' }
+        { label: 'Invite someone who is alone to join my group', action: 'invite someone who is alone to join my group' },
+        { label: 'Include someone I don’t usually hang out with', action: 'include someone I don’t usually hang out with' },
+        { label: 'Make sure nobody is left out during a group activity', action: 'make sure nobody is left out during a group activity' }
       ],
-      reflect: 'What did you discover you had in common with someone new?'
+      reflect: 'Who did you help feel included? What happened when you made room for them?'
     },
     gratitude: {
       title: 'Gratitude Rocks',
@@ -97,6 +109,8 @@
       accent: '#9c3e32',
       remember: 'You shared family prayers, held your Gratitude Rock and saw how a thankful mindset changes a day in 2 Perspectives.',
       learn: 'Small acts of kindness and gratitude can brighten someone’s whole day.',
+      why: 'Saying thank you and helping quietly reminds people at your school that they are seen and appreciated.',
+      takeaway: '',
       activities: [
         { label: 'Help someone without waiting for a thank-you', action: 'help someone without waiting for a thank-you' },
         { label: 'Thank a teacher, custodian, bus driver or classmate', action: 'thank a teacher, custodian, bus driver or classmate' },
@@ -111,6 +125,8 @@
       accent: '#a84914',
       remember: 'You let go of a negative belief at the Fire Ceremony and wrote personal Self Promises in your SMILE journal.',
       learn: 'You can let go of doubt and take one brave, positive step forward.',
+      why: 'Growing takes courage. One small step outside your comfort zone helps you become a stronger friend and leader.',
+      takeaway: '',
       activities: [
         { label: 'Try one small thing you’ve been nervous to try, safely', action: 'try one small thing I have been nervous to try, safely' },
         { label: 'Swap a negative thought for a true strength', action: 'swap a negative thought for a true strength' },
@@ -130,6 +146,8 @@
   const stageTitle = $('stage-title');
   const stageRemember = $('stage-remember');
   const stageLearn = $('stage-learn');
+  const stageWhy = $('stage-why');
+  const stageTakeaway = $('stage-takeaway');
   const changeMemoryBtn = $('change-memory');
 
   const activityOptions = $('activity-options');
@@ -212,6 +230,14 @@
     stageTitle.textContent = data.title;
     stageRemember.textContent = data.remember;
     stageLearn.textContent = data.learn;
+    stageWhy.textContent = data.why || '';
+    if (data.takeaway) {
+      stageTakeaway.textContent = data.takeaway;
+      stageTakeaway.hidden = false;
+    } else {
+      stageTakeaway.textContent = '';
+      stageTakeaway.hidden = true;
+    }
 
     // Render 3 big selectable activity buttons
     activityOptions.textContent = '';
