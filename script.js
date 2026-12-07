@@ -269,7 +269,7 @@
 
     if (!fromUser) return;
 
-    // Micro-animation (CSS) + spring + burst
+    // Micro-animation (CSS) + spring bounce (confetti reserved for roulette & promise payoffs)
     badge.classList.add('is-playing');
     window.setTimeout(() => badge.classList.remove('is-playing'), 1800);
 
@@ -277,29 +277,26 @@
     springFrom(coin, { scale: 0.6, rotate: -25 });
     springFrom(banner, { scale: 0.88, y: 14 }, { duration: 0.8 });
     springFrom(chip, { scale: 0.4, y: 20 }, { duration: 0.8 });
-
-    const color = getComputedStyle(badge).getPropertyValue('--c').trim() || '#F59E0B';
-    burst(coin, {
-      particleCount: 38,
-      spread: 360,
-      startVelocity: 22,
-      ticks: 90,
-      scalar: 0.85,
-      colors: [color, '#FFFBF2', '#FBBF24']
-    });
   }
 
   badges.forEach((badge) => badge.addEventListener('click', () => selectFamily(badge, true)));
 
-  // Hide the floating family chip while the main Seven Families banner is in view
+  // Hide the floating family chip while the Seven Families section or footer is in view
   const familiesSection = $('families');
-  if (familiesSection && chip && 'IntersectionObserver' in window) {
+  const footerEl = document.querySelector('.site-footer');
+  if (chip && 'IntersectionObserver' in window) {
+    let familiesVisible = false;
+    let footerVisible = false;
+    const syncChip = () => chip.classList.toggle('is-obscured', familiesVisible || footerVisible);
     const chipObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        chip.classList.toggle('is-obscured', entry.isIntersecting);
+        if (entry.target === familiesSection) familiesVisible = entry.isIntersecting;
+        if (entry.target === footerEl) footerVisible = entry.isIntersecting;
       });
-    }, { threshold: 0.15 });
-    chipObserver.observe(familiesSection);
+      syncChip();
+    }, { threshold: 0.12 });
+    if (familiesSection) chipObserver.observe(familiesSection);
+    if (footerEl) chipObserver.observe(footerEl);
   }
 
   // =========================================================
@@ -737,15 +734,6 @@
         btn.classList.remove('is-hop');
         void btn.offsetWidth; // restart the hop animation
         btn.classList.add('is-hop');
-        const last = index === stoneBtns.length - 1;
-        burst(btn, {
-          particleCount: last ? 110 : 26,
-          spread: last ? 120 : 70,
-          startVelocity: last ? 38 : 20,
-          scalar: last ? 1 : 0.8,
-          ticks: last ? 160 : 80,
-          colors: ['#FBBF24', '#FB923C', '#FFFBF2', '#F59E0B']
-        });
       }
     });
     btn.addEventListener('animationend', () => btn.classList.remove('is-hop'));
@@ -785,7 +773,7 @@
         ease: 'elastic.out(1, 0.6)'
       }, '-=0.3')
       .from('.hero-lead', { opacity: 0, y: 30, duration: 0.7 }, '-=0.7')
-      .from('.hero-prompt p', { opacity: 0, x: -44, scale: 0.9, duration: 0.7, stagger: 0.12 }, '-=0.45')
+      .from('.hero-prompt p', { opacity: 0, y: 18, duration: 0.6, stagger: 0.1 }, '-=0.45')
       .from('.hero-actions .btn', { opacity: 0, scale: 0.5, duration: 0.9, ease: 'elastic.out(1, 0.5)' }, '-=0.35')
       .from('.hero-tagline', { opacity: 0, y: 12, duration: 0.6 }, '-=0.5')
       .from('#polaroid', { opacity: 0, y: 130, rotation: 16, scale: 0.7, duration: 1.2, ease: 'back.out(1.5)' }, 0.25)
