@@ -1,0 +1,22 @@
+# Confidential & internal camp reference materials (never commit to public repo)
+Smile Files/
+Smile Files/**
+*.docx
+*.doc
+*.xlsx
+*.xls
+*.csv
+*.pdf
+
+# Local environment & OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.env
+.env.*
+
+# Editor & tool artifacts
+.vscode/
+.idea/
+node_modules/
