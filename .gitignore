@@ -1,6 +1,8 @@
 # Confidential & internal camp reference materials (never commit to public repo)
 Smile Files/
 Smile Files/**
+# Local-only student group photo preview (do NOT remove from .gitignore until written photo-release approval is confirmed)
+assets/hero-camp-photo.jpg
 *.docx
 *.doc
 *.xlsx

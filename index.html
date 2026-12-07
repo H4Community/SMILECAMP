@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="SMILE in Action helps students bring the leadership, inclusion and community-building lessons of SMILE Camp back to their schools. Seven Families. One Community.">
+  <meta name="description" content="SMILE in Action — An interactive camp memory book that helps SMILE Camp students remember camp lessons and take one small action back to school.">
   <title>SMILE in Action | Seven Families. One Community.</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23173d32'/%3E%3Cpath d='M16 7l2.2 5.2L24 13l-4.2 3.8 1.2 5.7L16 19.6 11 22.5l1.2-5.7L8 13l5.8-.8Z' fill='%23f4d477'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
@@ -13,6 +13,72 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Reusable 7 SMILE Family Medallion Emblems (consistent 48x48 viewBox, 2px stroke, duotone camp palette) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Sun: Golden Yellow -->
+      <symbol id="emblem-sun" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" fill="#fdf2cf" stroke="#e4b548" stroke-width="2"/>
+        <circle cx="24" cy="24" r="18.5" fill="none" stroke="#e4b548" stroke-opacity="0.35" stroke-width="1"/>
+        <circle cx="24" cy="24" r="7" fill="#f4c445" stroke="#a6670a" stroke-width="2"/>
+        <path d="M24 10v3.5M24 34.5V38M10 24h3.5M34.5 24H38M14.1 14.1l2.5 2.5M31.4 31.4l2.5 2.5M33.9 14.1l-2.5 2.5M16.6 31.4l-2.5 2.5" stroke="#a6670a" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+
+      <!-- Moon: Indigo / Deep Blue -->
+      <symbol id="emblem-moon" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" fill="#e8edfa" stroke="#8f9fd6" stroke-width="2"/>
+        <circle cx="24" cy="24" r="18.5" fill="none" stroke="#8f9fd6" stroke-opacity="0.35" stroke-width="1"/>
+        <path d="M32.5 27.2A10.2 10.2 0 0 1 20.8 15.5a10.2 10.2 0 1 0 11.7 11.7Z" fill="#6d81c9" fill-opacity="0.35" stroke="#2a3b7a" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M31.5 14.5v3M30 16h3" stroke="#2a3b7a" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="35.2" cy="20.2" r="1.2" fill="#2a3b7a"/>
+      </symbol>
+
+      <!-- Earth: Forest & Meadow Green -->
+      <symbol id="emblem-earth" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" fill="#e3f2e6" stroke="#87c294" stroke-width="2"/>
+        <circle cx="24" cy="24" r="18.5" fill="none" stroke="#87c294" stroke-opacity="0.35" stroke-width="1"/>
+        <path d="M11.5 31.5 20 18l5.5 8 4-5.5 7 11Z" fill="#5aa471" fill-opacity="0.35" stroke="#1e5c3a" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M14 31.5h20" stroke="#1e5c3a" stroke-width="2" stroke-linecap="round"/>
+        <path d="M24 35.5c2.5-2.8 5.2-4 8-4" stroke="#1e5c3a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <path d="M20 18l-2.6 4.2 2.6-1 2.6 1Z" fill="#fffef9"/>
+      </symbol>
+
+      <!-- Water: Blue / Teal -->
+      <symbol id="emblem-water" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" fill="#e0f3f8" stroke="#7dc3d8" stroke-width="2"/>
+        <circle cx="24" cy="24" r="18.5" fill="none" stroke="#7dc3d8" stroke-opacity="0.35" stroke-width="1"/>
+        <path d="M24 11.5c-4.5 6.4-9.5 11.4-9.5 16.5a9.5 9.5 0 0 0 19 0c0-5.1-5-10.1-9.5-16.5Z" fill="#46a5c2" fill-opacity="0.34" stroke="#145f78" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M18.8 28.5a5.2 5.2 0 0 0 5.2 4.5" stroke="#145f78" stroke-width="2" stroke-linecap="round" fill="none"/>
+      </symbol>
+
+      <!-- Fire: Warm Orange / Terracotta Red -->
+      <symbol id="emblem-fire" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" fill="#fdece3" stroke="#e89a74" stroke-width="2"/>
+        <circle cx="24" cy="24" r="18.5" fill="none" stroke="#e89a74" stroke-opacity="0.35" stroke-width="1"/>
+        <path d="M25.5 11.5c.8 6.5-6.2 8.2-3.4 13.6 2-1.2 3.8-3.2 4.2-6.2 5 4.2 7.2 7.8 5.2 12.6a9.2 9.2 0 0 1-16.4-2.2c-1.8-6.4 5.8-10.2 10.4-17.8Z" fill="#ef7e3e" fill-opacity="0.4" stroke="#b33d18" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M24 35.5c-3.2 0-4.2-2.6-1.8-5.4 0 1.8 1.2 2.4 2.4.8 1.4 1.8 2.4 4.6-.6 4.6Z" fill="#f4c445"/>
+      </symbol>
+
+      <!-- Air: Sky Blue -->
+      <symbol id="emblem-air" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" fill="#e6f4fc" stroke="#8dc5e5" stroke-width="2"/>
+        <circle cx="24" cy="24" r="18.5" fill="none" stroke="#8dc5e5" stroke-opacity="0.35" stroke-width="1"/>
+        <path d="M12.5 19.5h15.5a3.5 3.5 0 1 0-3.5-3.5" stroke="#22668d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M11.5 24.5h22a3.2 3.2 0 1 1-3.2 3.2" stroke="#22668d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <path d="M14.5 29.5h11a3 3 0 1 1-3 3" stroke="#5da6cf" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </symbol>
+
+      <!-- Stars: Midnight Plum with Warm Starlight -->
+      <symbol id="emblem-stars" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="22" fill="#efe9f9" stroke="#ae96d9" stroke-width="2"/>
+        <circle cx="24" cy="24" r="18.5" fill="none" stroke="#ae96d9" stroke-opacity="0.35" stroke-width="1"/>
+        <path d="M24 12.2 26.8 20.4 35 23.2 26.8 26 24 34.2 21.2 26 13 23.2 21.2 20.4Z" fill="#f4d477" stroke="#4a317c" stroke-width="2" stroke-linejoin="round"/>
+        <circle cx="33.5" cy="15.5" r="1.6" fill="#4a317c"/>
+        <circle cx="15.2" cy="31.5" r="1.4" fill="#7c61b0"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#main-content">
@@ -20,506 +86,426 @@
         <span>SMILE <small>in Action</small></span>
       </a>
       <nav class="site-nav" aria-label="Main">
-        <a href="#lessons">Camp lessons</a>
-        <a href="#goal">My goal</a>
-        <a href="#reflect">Reflect</a>
+        <a href="#memories">Camp Memories</a>
+        <a href="#more">More</a>
       </nav>
     </div>
   </header>
 
   <main id="main-content" tabindex="-1">
-    <!-- Hero -->
+    <!-- 1. HERO -->
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Building community through unity</p>
+          <p class="eyebrow">SMILE in Action</p>
           <h1>Camp is over.<br><span>The SMILE lives on.</span></h1>
-          <p class="hero-lead">Remember the laughs, the challenges and your SMILE family? Bring what you learned at camp back to your school. One small action can make a big difference.</p>
+          <p class="hero-tagline">Seven Families. One Community.</p>
+          <p class="hero-lead">Remember the friends, the laughs and the lessons? Now let's bring some SMILE back to your school.</p>
           <div class="hero-actions">
-            <a class="btn gold" href="#lessons">Find my next challenge <span aria-hidden="true">→</span></a>
-            <a class="btn ghost-light" href="#goal">Build my goal</a>
+            <a class="btn gold btn-lg" href="#memories">Let's get started! <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <svg class="hero-art" viewBox="0 0 420 300" role="img" aria-label="Campfire glowing beneath pine trees, snow-capped mountains, stars and a warm moon">
-          <circle cx="310" cy="65" r="39" fill="#f4d477"/>
-          <g fill="#fff9da">
-            <circle cx="52" cy="43" r="2.2"/>
-            <circle cx="135" cy="72" r="3"/>
-            <circle cx="214" cy="28" r="2.2"/>
-            <circle cx="377" cy="112" r="2.8"/>
-            <circle cx="88" cy="24" r="1.6"/>
-            <circle cx="255" cy="52" r="1.8"/>
-          </g>
-          <path d="M0 220 110 72 185 164 242 94 420 240V300H0Z" fill="#3a6452"/>
-          <path d="m77 116 33-44 36 45-22-10-14 8-12-7zM214 129l28-35 40 32-26-7-14 8-13-5z" fill="#e6ecde"/>
-          <path d="M0 230Q130 180 230 232T420 219V300H0Z" fill="#275241"/>
-          <g fill="#91ad85">
-            <path d="M41 237h-31l17-25H17l24-37 24 37H55l17 25H41v17h-5v-17z"/>
-            <path d="M350 237h-36l20-30h-10l26-46 26 46h-10l20 30h-33v21h-6z"/>
-            <path d="M390 253h-24l13-21h-8l19-32 19 32h-8l13 21h-22v12h-4z"/>
-          </g>
-          <ellipse cx="211" cy="265" rx="70" ry="14" fill="#153c30"/>
-          <path d="m184 263 53-16m-53 0 53 16" stroke="#c6a16c" stroke-width="7" stroke-linecap="round"/>
-          <path d="M210 254c-28 0-31-24-11-37-2 13 6 10 8 1 4-13 4-20 12-31-2 22 16 29 16 43 0 14-11 24-25 24" fill="#efaa50"/>
-          <path d="M210 250c-13 0-14-12-3-23 0 7 4 10 8 2 5 7 10 21-5 21" fill="#f7dd86"/>
-        </svg>
+
+        <figure class="hero-media">
+          <!-- Approved hero photo slot: uncomment after written photo-release approval and remove assets/hero-camp-photo.jpg from .gitignore
+          <img
+            id="hero-photo"
+            class="hero-photo"
+            src="assets/hero-camp-photo.jpg"
+            alt="SMILE Camp students and leaders gathered together smiling inside the camp lodge"
+            width="1024"
+            height="576"
+            fetchpriority="high"
+          >
+          -->
+          <svg class="hero-fallback" id="hero-fallback" viewBox="0 0 420 260" role="img" aria-label="Warm campfire glowing under pine trees, mountains and a bright moon">
+            <rect width="420" height="260" fill="#1b4639"/>
+            <circle cx="315" cy="56" r="34" fill="#f4d477"/>
+            <g fill="#fff9da">
+              <circle cx="52" cy="36" r="2.2"/>
+              <circle cx="135" cy="62" r="3"/>
+              <circle cx="214" cy="24" r="2.2"/>
+              <circle cx="377" cy="100" r="2.8"/>
+            </g>
+            <path d="M0 190 110 62 185 144 242 82 420 210V260H0Z" fill="#3a6452"/>
+            <path d="m77 104 33-42 36 43-22-10-14 8-12-7zM214 116l28-34 40 30-26-7-14 8-13-5z" fill="#e6ecde"/>
+            <path d="M0 202Q130 160 230 206T420 194V260H0Z" fill="#275241"/>
+            <g fill="#91ad85">
+              <path d="M41 210h-31l17-24H17l24-35 24 35H55l17 24H41v15h-5v-15z"/>
+              <path d="M350 210h-36l20-28h-10l26-44 26 44h-10l20 28h-33v19h-6z"/>
+            </g>
+            <ellipse cx="211" cy="236" rx="68" ry="12" fill="#153c30"/>
+            <path d="m184 234 53-15m-53 0 53 15" stroke="#c6a16c" stroke-width="7" stroke-linecap="round"/>
+            <path d="M210 226c-28 0-31-23-11-35-2 12 6 9 8 1 4-12 4-19 12-29-2 20 16 27 16 40 0 13-11 23-25 23" fill="#efaa50"/>
+            <path d="M210 222c-13 0-14-11-3-22 0 7 4 9 8 2 5 7 10 20-5 20" fill="#f7dd86"/>
+          </svg>
+          <figcaption class="hero-caption">SMILE Camp · Seven Families together</figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- Seven Families -->
+    <!-- Seven Families Identity Strip -->
     <section class="families" aria-labelledby="families-title">
       <div class="wrap">
-        <h2 class="family-title" id="families-title">Seven families. One community.</h2>
+        <h2 class="family-title" id="families-title">Seven Families. One Community.</h2>
         <ul class="family-list">
-          <li class="family">
-            <span class="family-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3.5m0 13V22M2 12h3.5m13 0H22M4.9 4.9l2.5 2.5m9.2 9.2 2.5 2.5M4.9 19.1l2.5-2.5m9.2-9.2 2.5-2.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <li class="family family-sun">
+            <span class="family-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-sun"/></svg>
             </span>
-            <span>Sun</span>
+            <span class="family-name">Sun</span>
           </li>
-          <li class="family">
-            <span class="family-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <li class="family family-moon">
+            <span class="family-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-moon"/></svg>
             </span>
-            <span>Moon</span>
+            <span class="family-name">Moon</span>
           </li>
-          <li class="family">
-            <span class="family-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4.5 8 4.5 1 2 4.5 3.5 1 2 5M16.5 3.5l-2 4.5 4.5 3.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <li class="family family-earth">
+            <span class="family-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-earth"/></svg>
             </span>
-            <span>Earth</span>
+            <span class="family-name">Earth</span>
           </li>
-          <li class="family">
-            <span class="family-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><path d="M12 2.5c-3 4.8-7.5 8.6-7.5 13.2a7.5 7.5 0 0 0 15 0c0-4.6-4.5-8.4-7.5-13.2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <li class="family family-water">
+            <span class="family-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-water"/></svg>
             </span>
-            <span>Water</span>
+            <span class="family-name">Water</span>
           </li>
-          <li class="family">
-            <span class="family-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><path d="M13 2.5c.8 5.5-5.5 6.8-2.8 11.4 1.8-1 3.5-2.8 3.8-5.5 4.5 3.6 6.2 6.6 4.5 10.4a7.5 7.5 0 0 1-13.2-1.8C3.6 11.2 10 8.2 13 2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <li class="family family-fire">
+            <span class="family-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-fire"/></svg>
             </span>
-            <span>Fire</span>
+            <span class="family-name">Fire</span>
           </li>
-          <li class="family">
-            <span class="family-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><path d="M3 8h13.5a2.8 2.8 0 1 0-2.8-2.8M3 12h18M3 16h11.5a2.8 2.8 0 1 1-2.8 2.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <li class="family family-air">
+            <span class="family-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-air"/></svg>
             </span>
-            <span>Air</span>
+            <span class="family-name">Air</span>
           </li>
-          <li class="family">
-            <span class="family-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" focusable="false"><path d="m12 2.5 2.9 6.4 7 .8-5.2 4.7 1.5 6.8L12 17.7l-6.2 3.5 1.5-6.8-5.2-4.7 7-.8Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+          <li class="family family-stars">
+            <span class="family-emblem" aria-hidden="true">
+              <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-stars"/></svg>
             </span>
-            <span>Stars</span>
+            <span class="family-name">Stars</span>
           </li>
         </ul>
       </div>
     </section>
 
-    <!-- Camp Recap & Four Steps -->
-    <section class="section intro-section">
+    <!-- 2. SIMPLE 3-STEP INSTRUCTIONS -->
+    <section class="steps-band" aria-label="How it works">
       <div class="wrap">
-        <p class="eyebrow">Three days at camp. Lessons for every day.</p>
-        <h2>Keep the camp spirit going.</h2>
-        <p class="section-intro">At SMILE Camp, you experienced what community feels like. You don't need a big project or a leadership title to bring it home. Start with one small step this week.</p>
-
-        <ol class="steps">
-          <li class="step">
-            <div class="step-head"><span class="step-num" aria-hidden="true">1</span><h3>Remember</h3></div>
-            <p>Think back to a camp activity and the people in your SMILE family.</p>
+        <ol class="step-cards">
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">1</span>
+            <div>
+              <h2>Remember</h2>
+              <p>Pick something you remember from camp.</p>
+            </div>
           </li>
-          <li class="step">
-            <div class="step-head"><span class="step-num" aria-hidden="true">2</span><h3>Explore</h3></div>
-            <p>Pick a life lesson and choose one simple idea to try at school.</p>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">2</span>
+            <div>
+              <h2>Choose</h2>
+              <p>Find one thing to try at school.</p>
+            </div>
           </li>
-          <li class="step">
-            <div class="step-head"><span class="step-num" aria-hidden="true">3</span><h3>Act</h3></div>
-            <p>Turn that idea into a quick personal goal and try it out.</p>
-          </li>
-          <li class="step">
-            <div class="step-head"><span class="step-num" aria-hidden="true">4</span><h3>Reflect</h3></div>
-            <p>Jot a few words or a drawing in your SMILE journal about what happened.</p>
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">3</span>
+            <div>
+              <h2>Try</h2>
+              <p>Make a promise and give it a go.</p>
+            </div>
           </li>
         </ol>
-
-        <details class="disclosure">
-          <summary>Remember our five SMILE Agreements?</summary>
-          <div class="disclosure-body">
-            <ol class="agreement-list">
-              <li><strong>Just positivity.</strong> No put-downs. Lift each other up.</li>
-              <li><strong>Be a good listener.</strong> One person speaks at a time.</li>
-              <li><strong>Share time equally.</strong> Give everyone room to share their voice.</li>
-              <li><strong>Respect confidentiality.</strong> Keep other people's private stories private. <em>Safety always comes first:</em> adults have a duty to get help if someone is unsafe or being hurt.</li>
-              <li><strong>Participate to the fullest, with the right to pass.</strong> What you put into it is what you get out of it, and you can always pass if you need to.</li>
-            </ol>
-            <p class="disclosure-note">You can carry these five agreements into your hallways, classrooms and friendships, too.</p>
-          </div>
-        </details>
       </div>
     </section>
 
-    <!-- Interactive Life Lesson Cards -->
-    <section class="section lessons" id="lessons">
+    <!-- 3. INTERACTIVE CAMP MEMORY BOOK (8 COLOURFUL CARDS) -->
+    <section class="section memories-section" id="memories">
       <div class="wrap">
-        <div class="lesson-header">
-          <div>
-            <p class="eyebrow">Remember &amp; explore</p>
-            <h2>Life lessons from SMILE.</h2>
-            <p class="section-intro">Pick any activity below to send it straight to your personal goal builder.</p>
+        <div class="section-head center">
+          <p class="eyebrow">Step 1 · Tap a camp memory</p>
+          <h2>What do you remember from SMILE Camp?</h2>
+          <p class="section-intro">Tap any card below to open it and choose one small thing to try at school.</p>
+        </div>
+
+        <div class="memory-grid" id="memory-grid">
+          <!-- 1. Family Groups -->
+          <button type="button" class="memory-card" data-memory="family" aria-pressed="false" style="--card-bg:#fff1e6;--card-border:#f2c7a5;--card-accent:#b84c20">
+            <span class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 88 68" focusable="false">
+                <circle cx="44" cy="34" r="28" fill="#fde0c8"/>
+                <circle cx="28" cy="28" r="7" fill="#d96b38"/>
+                <circle cx="44" cy="22" r="8" fill="#173d32"/>
+                <circle cx="60" cy="28" r="7" fill="#e59d3c"/>
+                <path d="M18 47c2-7 8-10 14-10m24 0c6 0 12 3 14 10" stroke="#b84c20" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <path d="M32 49c3-8 7-11 12-11s9 3 12 11" stroke="#173d32" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <path d="M44 45l-3.5-3.2a2.6 2.6 0 0 1 3.5-3.8 2.6 2.6 0 0 1 3.5 3.8Z" fill="#d96b38"/>
+              </svg>
+            </span>
+            <span class="memory-title">Family Groups</span>
+            <span class="memory-cue">New friends &amp; meal challenges</span>
+          </button>
+
+          <!-- 2. Rope Challenges -->
+          <button type="button" class="memory-card" data-memory="rope" aria-pressed="false" style="--card-bg:#e7f4fb;--card-border:#aed5ea;--card-accent:#1a5f80">
+            <span class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 88 68" focusable="false">
+                <circle cx="44" cy="34" r="28" fill="#cfe9f7"/>
+                <path d="M18 38c8-14 18-14 26 0s18 14 26 0" stroke="#c48b3b" stroke-width="6" stroke-linecap="round" fill="none"/>
+                <path d="M18 38c8-14 18-14 26 0s18 14 26 0" stroke="#f4d477" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round" fill="none"/>
+                <circle cx="24" cy="28" r="5" fill="#1a5f80"/>
+                <circle cx="44" cy="34" r="5.5" fill="#173d32"/>
+                <circle cx="64" cy="40" r="5" fill="#1a5f80"/>
+              </svg>
+            </span>
+            <span class="memory-title">Rope Challenges</span>
+            <span class="memory-cue">Straw Web &amp; Rope Orienteering</span>
+          </button>
+
+          <!-- 3. Trust Walk -->
+          <button type="button" class="memory-card" data-memory="trust" aria-pressed="false" style="--card-bg:#e8f5e6;--card-border:#b2dbb0;--card-accent:#24683b">
+            <span class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 88 68" focusable="false">
+                <circle cx="44" cy="34" r="28" fill="#d2ebd0"/>
+                <path d="M22 48c8-14 20-16 24-22s10-8 20-10" stroke="#24683b" stroke-width="3.5" stroke-dasharray="6 5" stroke-linecap="round" fill="none"/>
+                <circle cx="24" cy="46" r="5.5" fill="#24683b"/>
+                <circle cx="64" cy="18" r="7" fill="#f4d477" stroke="#24683b" stroke-width="2.5"/>
+                <path d="M61 18l2 2 4-4" stroke="#173d32" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M38 22l-5 12h10Z" fill="#3b8c57"/>
+                <path d="M56 32l-4.5 11h9Z" fill="#24683b"/>
+              </svg>
+            </span>
+            <span class="memory-title">Trust Walk</span>
+            <span class="memory-cue">Guiding each other step by step</span>
+          </button>
+
+          <!-- 4. Silhouettes -->
+          <button type="button" class="memory-card" data-memory="silhouettes" aria-pressed="false" style="--card-bg:#fef6dc;--card-border:#ecd182;--card-accent:#8f5e0c">
+            <span class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 88 68" focusable="false">
+                <circle cx="44" cy="34" r="28" fill="#fae9b4"/>
+                <path d="M44 16c9 0 15 6 15 15 0 6-3 10-7 13v8H36v-8c-4-3-7-7-7-13 0-9 6-15 15-15Z" fill="#173d32"/>
+                <path d="M44 24l1.8 3.8 4.2.5-3.1 2.8.8 4.1-3.7-2-3.7 2 .8-4.1-3.1-2.8 4.2-.5Z" fill="#f4d477"/>
+                <circle cx="22" cy="24" r="2.5" fill="#c9851a"/>
+                <circle cx="67" cy="26" r="2.8" fill="#c9851a"/>
+                <circle cx="65" cy="46" r="2.2" fill="#c9851a"/>
+              </svg>
+            </span>
+            <span class="memory-title">Silhouettes</span>
+            <span class="memory-cue">Inner beauty &amp; “I AM” strengths</span>
+          </button>
+
+          <!-- 5. First Follower -->
+          <button type="button" class="memory-card" data-memory="follower" aria-pressed="false" style="--card-bg:#f2ecfc;--card-border:#cbbbe9;--card-accent:#5a3b8c">
+            <span class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 88 68" focusable="false">
+                <circle cx="44" cy="34" r="28" fill="#e2d6f8"/>
+                <circle cx="30" cy="24" r="6" fill="#5a3b8c"/>
+                <path d="M30 31v15m-7-10 7-4 7 4m-5 10-4 8m8-8 4 8" stroke="#5a3b8c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <circle cx="54" cy="27" r="5.5" fill="#173d32"/>
+                <path d="M54 33v13m-6-8 6-3 6 3m-4 8-3 7m6-7 3 7" stroke="#173d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <path d="M41 18l3-5 3 5" stroke="#c9851a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+            </span>
+            <span class="memory-title">First Follower</span>
+            <span class="memory-cue">Starting a positive wave</span>
+          </button>
+
+          <!-- 6. Cross the Line / Talent Show -->
+          <button type="button" class="memory-card" data-memory="unity" aria-pressed="false" style="--card-bg:#e3f6f2;--card-border:#a3d9ce;--card-accent:#166659">
+            <span class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 88 68" focusable="false">
+                <circle cx="44" cy="34" r="28" fill="#c7ece4"/>
+                <path d="M22 44h44" stroke="#166659" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M26 22l18 22 18-22" stroke="#e59d3c" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+                <circle cx="26" cy="22" r="5" fill="#166659"/>
+                <circle cx="62" cy="22" r="5" fill="#166659"/>
+                <path d="M44 14l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6Z" fill="#f4d477" stroke="#166659" stroke-width="1.4"/>
+              </svg>
+            </span>
+            <span class="memory-title">Cross the Line / Talent Show</span>
+            <span class="memory-cue">Yarn Web &amp; celebrating together</span>
+          </button>
+
+          <!-- 7. Gratitude Rocks -->
+          <button type="button" class="memory-card" data-memory="gratitude" aria-pressed="false" style="--card-bg:#fcece9;--card-border:#e9beb6;--card-accent:#9c3e32">
+            <span class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 88 68" focusable="false">
+                <circle cx="44" cy="34" r="28" fill="#f5d5ce"/>
+                <ellipse cx="44" cy="40" rx="22" ry="14" fill="#9c3e32"/>
+                <ellipse cx="44" cy="38" rx="19" ry="11" fill="#c25e4f"/>
+                <path d="M44 43l-4.5-4.2a3.3 3.3 0 0 1 4.5-4.8 3.3 3.3 0 0 1 4.5 4.8Z" fill="#fff3e2"/>
+                <path d="M44 12v6M30 16l3 5M58 16l-3 5" stroke="#c9851a" stroke-width="2.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="memory-title">Gratitude Rocks</span>
+            <span class="memory-cue">Thankfulness, faith &amp; kindness</span>
+          </button>
+
+          <!-- 8. Fire Ceremony -->
+          <button type="button" class="memory-card" data-memory="fire" aria-pressed="false" style="--card-bg:#fef0e2;--card-border:#efc092;--card-accent:#a84914">
+            <span class="memory-art" aria-hidden="true">
+              <svg viewBox="0 0 88 68" focusable="false">
+                <circle cx="44" cy="34" r="28" fill="#fbdcb9"/>
+                <path d="M28 52l32-8m-32 0 32 8" stroke="#875229" stroke-width="5" stroke-linecap="round"/>
+                <path d="M44 48c-13 0-15-12-5-20-1 6 3 5 4 0 2-6 2-10 6-15-1 10 8 14 8 21 0 8-5 14-13 14Z" fill="#e87a28"/>
+                <path d="M44 45c-6 0-7-6-2-11 0 4 2 5 4 1 3 4 5 10-2 10Z" fill="#f7dd86"/>
+                <circle cx="34" cy="18" r="2" fill="#d96b38"/>
+                <circle cx="55" cy="16" r="2.2" fill="#e87a28"/>
+              </svg>
+            </span>
+            <span class="memory-title">Fire Ceremony</span>
+            <span class="memory-cue">Letting go &amp; Self Promises</span>
+          </button>
+        </div>
+
+        <div class="surprise-bar">
+          <button type="button" class="btn secondary" id="surprise-btn" hidden>
+            <span aria-hidden="true">✦</span> Can't decide? Pick a surprise memory for me
+          </button>
+        </div>
+
+        <!-- FOCUSED INTERACTIVE LESSON + INTEGRATED SMILE PROMISE STAGE -->
+        <div class="stage" id="experience-stage" hidden>
+          <div class="stage-banner" id="stage-banner">
+            <div class="stage-identity">
+              <span class="stage-art" id="stage-art" aria-hidden="true"></span>
+              <div>
+                <p class="stage-kicker">Camp Memory</p>
+                <h3 id="stage-title" tabindex="-1">Memory Title</h3>
+              </div>
+            </div>
+            <button type="button" class="btn quiet btn-sm" id="change-memory">Pick another memory</button>
           </div>
-          <div class="lesson-controls">
-            <button class="btn secondary" id="surprise" type="button" hidden>
-              <span aria-hidden="true">✦</span> Pick a challenge for me
-            </button>
+
+          <div class="stage-body">
+            <!-- 1 & 2: Remember + Learn -->
+            <div class="lesson-facts">
+              <div class="fact-box">
+                <p class="fact-label">1. Remember what we did?</p>
+                <p id="stage-remember"></p>
+              </div>
+              <div class="fact-box fact-learn">
+                <p class="fact-label">2. What did we learn?</p>
+                <p id="stage-learn"></p>
+              </div>
+            </div>
+
+            <!-- 3: Choose an activity -->
+            <div class="stage-step" id="activity-step">
+              <p class="step-prompt">3. What could you try at school?</p>
+              <div class="activity-options" id="activity-options" role="group" aria-label="Choose a school activity"></div>
+            </div>
+
+            <!-- 4: Choose when (revealed after picking an activity) -->
+            <div class="stage-step" id="when-step" hidden>
+              <p class="step-prompt" id="when-heading" tabindex="-1">4. When will you try it?</p>
+              <div class="when-pills" id="when-pills" role="group" aria-label="Choose when you will try this">
+                <button type="button" class="when-pill" data-when="today" aria-pressed="false">Today</button>
+                <button type="button" class="when-pill" data-when="tomorrow" aria-pressed="false">Tomorrow</button>
+                <button type="button" class="when-pill" data-when="this week" aria-pressed="false">This week</button>
+                <button type="button" class="when-pill" data-when="next week" aria-pressed="false">Next week</button>
+                <button type="button" class="when-pill when-pill-custom" data-when="custom" aria-pressed="false">Pick my own time</button>
+              </div>
+              <div class="custom-time-box" id="custom-time-box" hidden>
+                <label for="custom-time-input">When will you try it?</label>
+                <div class="custom-time-row">
+                  <input type="text" id="custom-time-input" maxlength="60" placeholder="e.g. at lunch on Thursday">
+                  <button type="button" class="btn btn-sm" id="apply-custom-time">Use this time</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5: Generated SMILE Promise (revealed after picking when) -->
+            <div class="promise-stage" id="promise-stage" hidden>
+              <div class="promise-card">
+                <p class="promise-kicker">Your SMILE Promise</p>
+                <p class="promise-statement" id="promise-statement"></p>
+
+                <div class="customize-box" id="customize-box" hidden>
+                  <label for="promise-edit">Make it your own:</label>
+                  <textarea id="promise-edit" maxlength="220" aria-describedby="customize-hint"></textarea>
+                  <p class="hint" id="customize-hint">Keep it short and simple. No full names or private details needed.</p>
+                </div>
+
+                <p class="promise-journal-note">Write this in your SMILE journal! Nothing is saved on this device.</p>
+
+                <div class="promise-reflect-box">
+                  <p><strong>After you try it, reflect:</strong> <span id="promise-reflect"></span></p>
+                </div>
+
+                <div class="promise-actions">
+                  <button type="button" class="btn" id="copy-promise">Copy promise</button>
+                  <button type="button" class="btn secondary" id="print-promise">Print</button>
+                  <button type="button" class="btn quiet" id="toggle-customize" aria-expanded="false">Customize</button>
+                  <button type="button" class="btn quiet" id="start-again">Start again</button>
+                </div>
+                <p class="status" id="promise-status" role="status" aria-live="polite"></p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="random-banner" id="random-banner" role="status" aria-live="polite" hidden></div>
-
-        <div class="lesson-grid" id="lesson-grid">
-          <!-- Lesson 1: Belonging & Inclusion -->
-          <article class="lesson" data-lesson="belong" data-title="Make room for others" data-reflect="How did the other person respond? How did it make you feel?" style="--accent:#f8e5d5">
-            <div class="lesson-top">
-              <span class="lesson-icon" aria-hidden="true">♡</span>
-              <div>
-                <h3>Make room for others</h3>
-                <p class="memory">Family Groups · Meal Challenges · Shoulder Name Game</p>
-              </div>
-            </div>
-            <p class="remember"><strong>Remember:</strong> Think about meeting your SMILE family and sitting with someone new at meals.</p>
-            <p class="meaning"><strong>Life lesson:</strong> Everyone deserves to feel welcome and included.</p>
-            <div class="try-block">
-              <p class="try-label">Try it at school:</p>
-              <ul class="try-list">
-                <li><button type="button" class="try-choice" data-action="invite someone new to sit with me"><span><strong>The Empty Chair:</strong> Invite someone new to sit with you.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="ask someone to join our game or group"><span>Ask someone to join your game or group.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="introduce myself to someone I do not usually talk to"><span>Introduce yourself to someone you don't usually talk to.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-              </ul>
-            </div>
-            <p class="card-reflect"><strong>Reflect:</strong> How did the other person respond? How did it make you feel?</p>
-            <a class="btn small use-goal" href="#goal" data-default-action="invite someone new to sit with me">Make it my goal <span class="visually-hidden">for Make room for others</span><span aria-hidden="true">→</span></a>
-          </article>
-
-          <!-- Lesson 2: Teamwork & Communication -->
-          <article class="lesson" data-lesson="listen" data-title="Listen and work together" data-reflect="What changed when you slowed down and really listened?" style="--accent:#e0e9f0">
-            <div class="lesson-top">
-              <span class="lesson-icon" aria-hidden="true">≋</span>
-              <div>
-                <h3>Listen and work together</h3>
-                <p class="memory">Straw Web · Rope Orienteering</p>
-              </div>
-            </div>
-            <p class="remember"><strong>Remember:</strong> Think about balancing straws in a circle and moving together while holding the rope.</p>
-            <p class="meaning"><strong>Life lesson:</strong> Great teams listen first and give everyone a chance to help.</p>
-            <div class="try-block">
-              <p class="try-label">Try it at school:</p>
-              <ul class="try-list">
-                <li><button type="button" class="try-choice" data-action="ask someone for their idea before sharing mine"><span><strong>Listen First:</strong> Ask someone for their idea before sharing yours.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="make sure everyone in my group gets a turn to speak"><span>Make sure everyone in your group gets a turn to speak.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="encourage a classmate or teammate when something feels tricky"><span>Cheer on a classmate or teammate when something feels tricky.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-              </ul>
-            </div>
-            <p class="card-reflect"><strong>Reflect:</strong> What changed when you slowed down and really listened?</p>
-            <a class="btn small use-goal" href="#goal" data-default-action="ask someone for their idea before sharing mine">Make it my goal <span class="visually-hidden">for Listen and work together</span><span aria-hidden="true">→</span></a>
-          </article>
-
-          <!-- Lesson 3: Trust -->
-          <article class="lesson" data-lesson="trust" data-title="Be someone people can trust" data-reflect="What did you do that helped someone feel safe counting on you?" style="--accent:#e4edda">
-            <div class="lesson-top">
-              <span class="lesson-icon" aria-hidden="true">↔</span>
-              <div>
-                <h3>Be someone people can trust</h3>
-                <p class="memory">Partner &amp; Group Trust Walk</p>
-              </div>
-            </div>
-            <p class="remember"><strong>Remember:</strong> Think about guiding a blindfolded partner with calm, clear words on the Trust Walk.</p>
-            <p class="meaning"><strong>Life lesson:</strong> Trust grows when our words and actions match.</p>
-            <div class="try-block">
-              <p class="try-label">Try it at school:</p>
-              <ul class="try-list">
-                <li><button type="button" class="try-choice" data-action="follow through on a promise I make to someone"><span><strong>Keep Your Word:</strong> Follow through on a promise you make.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="protect a friend's privacy and avoid gossip"><span>Keep a friend's story private and walk away from gossip.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="show up and do my part when my group counts on me"><span>Show up and do your part when your group counts on you.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-              </ul>
-            </div>
-            <p class="card-reflect"><strong>Reflect:</strong> What did you do that helped someone feel safe counting on you?</p>
-            <a class="btn small use-goal" href="#goal" data-default-action="follow through on a promise I make to someone">Make it my goal <span class="visually-hidden">for Be someone people can trust</span><span aria-hidden="true">→</span></a>
-          </article>
-
-          <!-- Lesson 4: Self-Worth & Inner Beauty -->
-          <article class="lesson" data-lesson="worth" data-title="See the good in yourself" data-reflect="What strength did you notice in yourself or someone else today?" style="--accent:#f8ecc9">
-            <div class="lesson-top">
-              <span class="lesson-icon" aria-hidden="true">✧</span>
-              <div>
-                <h3>See the good in yourself</h3>
-                <p class="memory">Inner &amp; Outer Silhouettes · Zero</p>
-              </div>
-            </div>
-            <p class="remember"><strong>Remember:</strong> Think about writing your "I AM" strengths inside your silhouette and reading the love outside it.</p>
-            <p class="meaning"><strong>Life lesson:</strong> You have real gifts and inner beauty — and so does everyone around you.</p>
-            <div class="try-block">
-              <p class="try-label">Try it at school:</p>
-              <ul class="try-list">
-                <li><button type="button" class="try-choice" data-action="tell someone one real strength I notice in them"><span><strong>Notice the Good:</strong> Tell someone one real strength you notice in them.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="write three things I like about who I am in my SMILE journal"><span>Write three things you like about who you are in your SMILE journal.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="speak up kindly when someone puts themselves or a classmate down"><span>Speak up kindly if someone puts themselves or a classmate down.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-              </ul>
-            </div>
-            <p class="card-reflect"><strong>Reflect:</strong> What strength did you notice in yourself or someone else today?</p>
-            <a class="btn small use-goal" href="#goal" data-default-action="tell someone one real strength I notice in them">Make it my goal <span class="visually-hidden">for See the good in yourself</span><span aria-hidden="true">→</span></a>
-          </article>
-
-          <!-- Lesson 5: Power & Responsibility -->
-          <article class="lesson" data-lesson="power" data-title="Use your power for good" data-reflect="How did sharing the spotlight change the mood of the group?" style="--accent:#e9e3f3">
-            <div class="lesson-top">
-              <span class="lesson-icon" aria-hidden="true">↑</span>
-              <div>
-                <h3>Use your power for good</h3>
-                <p class="memory">First Follower · Finger Power</p>
-              </div>
-            </div>
-            <p class="remember"><strong>Remember:</strong> Think about how one person joining in turned a solo dancer into a movement in First Follower.</p>
-            <p class="meaning"><strong>Life lesson:</strong> Real leaders use their influence to lift other people up.</p>
-            <div class="try-block">
-              <p class="try-label">Try it at school:</p>
-              <ul class="try-list">
-                <li><button type="button" class="try-choice" data-action="give someone else a chance to speak, choose or lead"><span><strong>Share Your Power:</strong> Give someone else a chance to speak, choose or lead.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="be the first person to support a classmate's positive idea"><span>Be the first person to support a classmate's positive idea.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="ask a teacher if I can share a short SMILE activity with my class"><span><strong>Borrow Five Minutes:</strong> Ask a teacher to share a short SMILE activity.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-              </ul>
-            </div>
-            <p class="card-reflect"><strong>Reflect:</strong> How did sharing the spotlight change the mood of the group?</p>
-            <a class="btn small use-goal" href="#goal" data-default-action="give someone else a chance to speak, choose or lead">Make it my goal <span class="visually-hidden">for Use your power for good</span><span aria-hidden="true">→</span></a>
-          </article>
-
-          <!-- Lesson 6: Leadership & Unity -->
-          <article class="lesson" data-lesson="unity" data-title="Bring people together" data-reflect="What did you discover you had in common with someone new?" style="--accent:#dceee9">
-            <div class="lesson-top">
-              <span class="lesson-icon" aria-hidden="true">∞</span>
-              <div>
-                <h3>Bring people together</h3>
-                <p class="memory">Cross the Line · Yarn Web · Talent Show</p>
-              </div>
-            </div>
-            <p class="remember"><strong>Remember:</strong> Think about passing the yarn across your family circle and seeing how connected everyone was.</p>
-            <p class="meaning"><strong>Life lesson:</strong> Our differences make our community stronger when everyone belongs.</p>
-            <div class="try-block">
-              <p class="try-label">Try it at school:</p>
-              <ul class="try-list">
-                <li><button type="button" class="try-choice" data-action="help two people who do not usually hang out get to know each other"><span><strong>Be a Bridge:</strong> Help two people who don't usually hang out connect.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="ask a teacher about doing a fun, inclusive movement break together"><span><strong>Move Together:</strong> Ask a teacher about an inclusive movement break.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="share one lesson I learned at SMILE with someone who did not attend"><span><strong>Pass It On:</strong> Share a SMILE lesson with someone who didn't attend.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-              </ul>
-            </div>
-            <p class="card-reflect"><strong>Reflect:</strong> What did you discover you had in common with someone new?</p>
-            <a class="btn small use-goal" href="#goal" data-default-action="help two people who do not usually hang out get to know each other">Make it my goal <span class="visually-hidden">for Bring people together</span><span aria-hidden="true">→</span></a>
-          </article>
-
-          <!-- Lesson 7: Faith, Gratitude & Service -->
-          <article class="lesson" data-lesson="service" data-title="Lead with kindness and faith" data-reflect="How did choosing kindness or gratitude change your day?" style="--accent:#f4e3d7">
-            <div class="lesson-top">
-              <span class="lesson-icon" aria-hidden="true">✦</span>
-              <div>
-                <h3>Lead with kindness and faith</h3>
-                <p class="memory">Gratitude Rocks · Family Prayers · 2 Perspectives</p>
-              </div>
-            </div>
-            <p class="remember"><strong>Remember:</strong> Think about your family prayers, your Gratitude Rock and choosing a positive perspective.</p>
-            <p class="meaning"><strong>Life lesson:</strong> Small acts of love, gratitude and quiet service can brighten someone's whole day.</p>
-            <div class="try-block">
-              <p class="try-label">Try it at school:</p>
-              <ul class="try-list">
-                <li><button type="button" class="try-choice" data-action="do something helpful without expecting a thank-you"><span><strong>The Invisible Leader:</strong> Do something helpful without expecting recognition.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="thank a teacher, custodian, bus driver or classmate for what they do"><span>Thank a teacher, custodian, bus driver or classmate sincerely.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="start my morning by naming one thing I am grateful for"><span>Start your morning by naming one thing you are grateful for.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-              </ul>
-            </div>
-            <p class="card-reflect"><strong>Reflect:</strong> How did choosing kindness or gratitude change your day?</p>
-            <a class="btn small use-goal" href="#goal" data-default-action="do something helpful without expecting a thank-you">Make it my goal <span class="visually-hidden">for Lead with kindness and faith</span><span aria-hidden="true">→</span></a>
-          </article>
-
-          <!-- Lesson 8: Personal Growth -->
-          <article class="lesson" data-lesson="growth" data-title="Keep growing" data-reflect="What felt hard at first, and what are you proud of trying?" style="--accent:#e4edda">
-            <div class="lesson-top">
-              <span class="lesson-icon" aria-hidden="true">✓</span>
-              <div>
-                <h3>Keep growing</h3>
-                <p class="memory">Fire Ceremony · Self Promises</p>
-              </div>
-            </div>
-            <p class="remember"><strong>Remember:</strong> Think about letting go of an unhelpful belief at the Fire Ceremony and writing your Self Promises.</p>
-            <p class="meaning"><strong>Life lesson:</strong> You can let go of doubt and take one brave, positive step forward.</p>
-            <div class="try-block">
-              <p class="try-label">Try it at school:</p>
-              <ul class="try-list">
-                <li><button type="button" class="try-choice" data-action="try one small thing I have been nervous to try, in a safe way"><span><strong>One Small Goal:</strong> Try one small thing you've been nervous to try, safely.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="replace a negative thought about myself with a true strength"><span>Catch a negative thought and replace it with a true strength.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-                <li><button type="button" class="try-choice" data-action="re-read my Self Promises in my SMILE journal and practise one"><span>Re-read your Self Promises in your SMILE journal and practise one.</span><span class="try-arrow" aria-hidden="true">→</span></button></li>
-              </ul>
-            </div>
-            <p class="card-reflect"><strong>Reflect:</strong> What felt hard at first, and what are you proud of trying?</p>
-            <a class="btn small use-goal" href="#goal" data-default-action="try one small thing I have been nervous to try, in a safe way">Make it my goal <span class="visually-hidden">for Keep growing</span><span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Personal Goal Builder -->
-    <section class="section builder" id="goal">
-      <div class="wrap">
-        <p class="eyebrow">Act · Takes under a minute</p>
-        <h2 tabindex="-1" id="goal-heading">My little goal. Big difference.</h2>
-        <p class="section-intro">Choose a lesson, pick or write an action, and choose when you'll try it. Then copy it into your SMILE journal.</p>
-
+        <!-- Full No-JS Educational Fallback -->
         <noscript>
-          <p class="nojs">JavaScript is turned off, and that's totally okay! Write your goal right in your SMILE journal: <strong>"I will ___ at ___."</strong> Try it once this week and reflect on what happened.</p>
-        </noscript>
-
-        <div class="builder-grid">
-          <form class="panel" id="goal-form" novalidate>
-            <div class="field">
-              <label for="lesson-select">1. Which life lesson do you want to practise?</label>
-              <select id="lesson-select" name="lesson">
-                <option value="belong">Make room for others</option>
-                <option value="listen">Listen and work together</option>
-                <option value="trust">Be someone people can trust</option>
-                <option value="worth">See the good in yourself</option>
-                <option value="power">Use your power for good</option>
-                <option value="unity">Bring people together</option>
-                <option value="service">Lead with kindness and faith</option>
-                <option value="growth">Keep growing</option>
-                <option value="custom">My own idea</option>
-              </select>
-            </div>
-
-            <div class="field" id="suggestions-wrap">
-              <p class="field-sublabel" id="suggestions-label">Quick ideas for this lesson (tap one or write your own):</p>
-              <div class="chip-group" id="action-chips" role="group" aria-labelledby="suggestions-label"></div>
-            </div>
-
-            <div class="field">
-              <label for="action">2. What will you do?</label>
-              <textarea id="action" name="action" maxlength="240" required aria-describedby="action-hint action-error">invite someone new to sit with me</textarea>
-              <p class="hint" id="action-hint">Keep it small and realistic. No full names or private details needed.</p>
-              <p class="field-error" id="action-error" role="alert" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="when">3. When will you try it?</label>
-              <select id="when" name="when">
-                <option value="at lunch this week">At lunch this week</option>
-                <option value="at recess this week">At recess this week</option>
-                <option value="in class this week">In class this week</option>
-                <option value="during a club or team activity this week">During a club or team activity</option>
-                <option value="once this week">Once this week</option>
-                <option value="every school day this week">Every school day this week</option>
-                <option value="custom">Choose my own time</option>
-              </select>
-              <div class="custom-when-wrap" id="custom-wrap" hidden>
-                <label for="custom-when">My time</label>
-                <input type="text" id="custom-when" name="custom-when" maxlength="80" placeholder="e.g. after practice on Tuesday" aria-describedby="custom-when-error">
-                <p class="field-error" id="custom-when-error" role="alert" hidden></p>
-              </div>
-            </div>
-
-            <p class="hint teacher-note">Ask a teacher first if your idea involves leading a class or an organized school activity.</p>
-          </form>
-
-          <div class="panel goal-preview-panel">
-            <p class="eyebrow">Your promise to yourself</p>
-            <h3>My SMILE goal</h3>
-
-            <div class="goal-paper">
-              <p class="goal-badge" id="goal-lesson-label">Make room for others</p>
-              <p class="goal-text" id="goal-text">I will invite someone new to sit with me at lunch this week.</p>
-              <p class="goal-reflect" id="goal-reflect"><strong>Journal check-in:</strong> How did the other person respond? How did it make you feel?</p>
-            </div>
-
-            <p class="hint" id="goal-note">Write this in your SMILE journal, or print a copy. Nothing is saved or sent by this website — safe on shared school devices.</p>
-
-            <div class="actions">
-              <button type="button" class="btn small" id="copy">Copy my goal</button>
-              <button type="button" class="btn secondary small" id="print">Print goal</button>
-              <button type="button" class="btn quiet small" id="reset-goal">Start fresh</button>
-            </div>
-            <p class="status" role="status" aria-live="polite" id="status"></p>
+          <div class="nojs-book">
+            <p class="nojs-banner">JavaScript is off — you can still read every SMILE Camp memory below and write your promise in your SMILE journal: <strong>“I will ___ [today / tomorrow / this week].”</strong></p>
+            <details class="nojs-item" open><summary><strong>Family Groups</strong> — New friends &amp; meal challenges</summary><p><strong>Remember:</strong> Meeting your SMILE family and sitting with someone new at meals. <strong>Lesson:</strong> Everyone deserves to feel welcome.</p><ul><li>Invite someone new to sit with me.</li><li>Ask someone to join our game.</li><li>Say hi to someone I do not usually talk to.</li></ul><p><em>Reflect:</em> How did the other person react?</p></details>
+            <details class="nojs-item"><summary><strong>Rope Challenges</strong> — Straw Web &amp; Rope Orienteering</summary><p><strong>Remember:</strong> Balancing straws in a circle and moving together while holding the rope. <strong>Lesson:</strong> Good teams listen first and share the work.</p><ul><li>Ask for someone else's idea before sharing mine.</li><li>Make sure everyone in my group gets a turn.</li><li>Cheer on a classmate when something is hard.</li></ul><p><em>Reflect:</em> What happened when you listened first?</p></details>
+            <details class="nojs-item"><summary><strong>Trust Walk</strong> — Guiding each other step by step</summary><p><strong>Remember:</strong> Guiding a blindfolded partner safely with calm, clear words. <strong>Lesson:</strong> Trust grows when our words and actions match.</p><ul><li>Keep a promise I make to someone.</li><li>Walk away from gossip and protect a friend's privacy.</li><li>Do my part when my group counts on me.</li></ul><p><em>Reflect:</em> How did you help someone count on you?</p></details>
+            <details class="nojs-item"><summary><strong>Silhouettes</strong> — Inner beauty &amp; “I AM” strengths</summary><p><strong>Remember:</strong> Writing your “I AM” strengths inside your silhouette and reading the love outside it. <strong>Lesson:</strong> You have real strengths, and others do too.</p><ul><li>Tell someone one real strength I notice in them.</li><li>Write three strengths about myself in my SMILE journal.</li><li>Say something kind if someone puts themselves down.</li></ul><p><em>Reflect:</em> What strength did you notice today?</p></details>
+            <details class="nojs-item"><summary><strong>First Follower</strong> — Starting a positive wave</summary><p><strong>Remember:</strong> Watching one brave person join in and turn a solo dancer into a movement. <strong>Lesson:</strong> Leaders use their influence to lift others up.</p><ul><li>Let someone else pick, speak or lead.</li><li>Be the first person to support a classmate's good idea.</li><li>Ask a teacher if I can share a 5-minute SMILE game.</li></ul><p><em>Reflect:</em> How did sharing the lead help the group?</p></details>
+            <details class="nojs-item"><summary><strong>Cross the Line / Talent Show</strong> — Yarn Web &amp; celebrating together</summary><p><strong>Remember:</strong> Stepping across the line, cheering at the Talent Show and weaving the Yarn Web. <strong>Lesson:</strong> Our differences make us stronger when everyone belongs.</p><ul><li>Introduce two people who do not usually hang out.</li><li>Ask a teacher about a fun group movement break.</li><li>Share one SMILE lesson with someone who did not go to camp.</li></ul><p><em>Reflect:</em> What did you have in common with someone new?</p></details>
+            <details class="nojs-item"><summary><strong>Gratitude Rocks</strong> — Thankfulness, faith &amp; kindness</summary><p><strong>Remember:</strong> Sharing family prayers, holding your Gratitude Rock and choosing a positive outlook. <strong>Lesson:</strong> Small acts of kindness and gratitude brighten someone's day.</p><ul><li>Help someone without waiting for a thank-you.</li><li>Thank a teacher, custodian, bus driver or classmate.</li><li>Name one thing I am grateful for in the morning.</li></ul><p><em>Reflect:</em> How did kindness change your day?</p></details>
+            <details class="nojs-item"><summary><strong>Fire Ceremony</strong> — Letting go &amp; Self Promises</summary><p><strong>Remember:</strong> Letting go of a negative belief at the Fire Ceremony and writing your Self Promises. <strong>Lesson:</strong> You can let go of doubt and take one brave step forward.</p><ul><li>Try one small thing I have been nervous to try, safely.</li><li>Swap a negative thought for a true strength.</li><li>Re-read my Self Promises in my SMILE journal.</li></ul><p><em>Reflect:</em> What are you proud of trying?</p></details>
           </div>
-        </div>
+        </noscript>
       </div>
     </section>
 
-    <!-- Reflect, SMILE 5, & Optional Monthly Themes -->
-    <section class="section" id="reflect">
+    <!-- 4. COMPACT SECONDARY CONTENT -->
+    <section class="section secondary-band" id="more">
       <div class="wrap">
-        <p class="eyebrow">Reflect &amp; stay connected</p>
-        <h2>What happened when you tried?</h2>
-        <p class="section-intro">Open your SMILE journal. A few words or a quick sketch are enough. No homework. No marks. Nothing to hand in. Your journal is yours.</p>
+        <div class="secondary-grid">
+          <details class="disclosure">
+            <summary>Our 5 SMILE Agreements</summary>
+            <div class="disclosure-body">
+              <ol class="agreement-list">
+                <li><strong>Just positivity.</strong> No put-downs.</li>
+                <li><strong>Be a good listener.</strong> One person speaks at a time.</li>
+                <li><strong>Share time equally.</strong> Give everyone a turn.</li>
+                <li><strong>Respect confidentiality.</strong> Keep private stories private — <em>except when someone is unsafe</em>, because adults must always get help to keep people safe.</li>
+                <li><strong>Participate to the fullest, with the right to pass.</strong> Try your best, and it is always okay to pass.</li>
+              </ol>
+            </div>
+          </details>
 
-        <div class="reflect-grid">
-          <article class="reflect-card">
-            <h3>My SMILE journal prompts</h3>
-            <ul>
-              <li>What did I learn at SMILE?</li>
-              <li>What did I try at school?</li>
-              <li>How did it make someone feel?</li>
-              <li>What could I try differently next time?</li>
-              <li>What would I like to share with my SMILE family?</li>
-            </ul>
-          </article>
-
-          <article class="reflect-card">
-            <h3>The SMILE 5</h3>
-            <p>See another SMILE camper at school? Take five minutes at lunch or recess to catch up naturally.</p>
-            <ul>
-              <li>How are you doing?</li>
-              <li>Have you used anything you learned at SMILE?</li>
-              <li>How could we make our school more welcoming?</li>
-            </ul>
-            <p class="hint">Reconnect with your SMILE family through school-approved channels. No club or formal meetings needed.</p>
-          </article>
+          <details class="disclosure">
+            <summary>The SMILE 5 (5-minute camper check-in)</summary>
+            <div class="disclosure-body">
+              <p class="disclosure-lead">See another SMILE camper at lunch or recess? Take five minutes to catch up:</p>
+              <ol class="agreement-list">
+                <li>How are you doing?</li>
+                <li>Have you used anything from SMILE?</li>
+                <li>How can we make school more welcoming?</li>
+              </ol>
+            </div>
+          </details>
         </div>
 
-        <details class="disclosure">
-          <summary>More ways to share SMILE with your school</summary>
-          <div class="disclosure-body">
-            <ul class="extra-ideas">
-              <li><strong>Borrow Five Minutes:</strong> Ask a teacher if you can share a short SMILE game or reflection with your class, club or team.</li>
-              <li><strong>Move Together:</strong> Ask your teacher about an inclusive dance or movement break to bring everyone together.</li>
-              <li><strong>Pass It On:</strong> Share a camp story or lesson with a friend who didn't attend SMILE Camp.</li>
-            </ul>
-          </div>
-        </details>
-
-        <div class="themes-block">
-          <h3 class="themes-heading">Optional monthly themes (January – May 2027)</h3>
-          <p class="hint">Follow along if you'd like, or pick whichever lesson fits your week.</p>
+        <div class="compact-themes">
+          <p class="compact-label">Optional monthly themes (Jan – May 2027)</p>
           <ol class="themes">
-            <li class="theme">
-              <span class="theme-month">January</span>
-              <strong>Connect</strong>
-              <span class="theme-desc">Get to know someone new.</span>
-            </li>
-            <li class="theme">
-              <span class="theme-month">February</span>
-              <strong>Include</strong>
-              <span class="theme-desc">Help someone feel welcome.</span>
-            </li>
-            <li class="theme">
-              <span class="theme-month">March</span>
-              <strong>Empower</strong>
-              <span class="theme-desc">Give someone else a chance to lead.</span>
-            </li>
-            <li class="theme">
-              <span class="theme-month">April</span>
-              <strong>Unite</strong>
-              <span class="theme-desc">Bring people together.</span>
-            </li>
-            <li class="theme">
-              <span class="theme-month">May</span>
-              <strong>Reflect</strong>
-              <span class="theme-desc">Reconnect with your SMILE family.</span>
-            </li>
+            <li class="theme"><span>Jan</span><strong>Connect</strong></li>
+            <li class="theme"><span>Feb</span><strong>Include</strong></li>
+            <li class="theme"><span>Mar</span><strong>Empower</strong></li>
+            <li class="theme"><span>Apr</span><strong>Unite</strong></li>
+            <li class="theme"><span>May</span><strong>Reflect</strong></li>
           </ol>
         </div>
       </div>
@@ -529,30 +515,34 @@
     <section class="reunion" aria-labelledby="reunion-heading">
       <div class="wrap reunion-inner">
         <div>
-          <p class="eyebrow reunion-eyebrow">The road to May 2027</p>
-          <h2 id="reunion-heading">See your family again.</h2>
-          <p>Bring your SMILE journal and a story about something you tried. You are welcome whether you tried ten challenges, one challenge or none at all.</p>
-          <p class="reunion-question"><strong>Reunion question to think about:</strong> "What's one moment since camp that you'd like to share with your family?"</p>
-          <p class="reunion-meta">Confirmed May 2027 reunion dates and location will be shared through your school.</p>
+          <p class="eyebrow reunion-eyebrow">May 2027 Reunion</p>
+          <h2 id="reunion-heading">See your SMILE family again.</h2>
+          <p>Bring your journal and one story to share. You are welcome whether you tried one challenge or none at all. Confirmed dates and location will be shared through your school.</p>
+        </div>
+        <div class="reunion-emblems" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-sun"/></svg>
+          <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-moon"/></svg>
+          <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-earth"/></svg>
+          <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-water"/></svg>
+          <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-fire"/></svg>
+          <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-air"/></svg>
+          <svg viewBox="0 0 48 48" focusable="false"><use href="#emblem-stars"/></svg>
         </div>
       </div>
     </section>
 
-    <!-- Community Partners -->
+    <!-- Optional Community Resources -->
     <section class="partners" aria-labelledby="partners-heading">
-      <div class="wrap">
+      <div class="wrap partners-inner">
         <h2 class="partners-title" id="partners-heading">Optional community resources</h2>
-        <p class="partners-intro">A few optional tools that support personal goals and bringing people together.</p>
         <div class="partner-grid">
           <div class="partner-card">
             <h3>Goal Quest</h3>
-            <p>A simple tool for setting personal goals, taking small steps and reflecting on your growth.</p>
-            <p class="partner-status">Approved resource link coming soon.</p>
+            <p>Helps students set simple personal goals and celebrate small steps. <span class="partner-status">Approved link coming soon.</span></p>
           </div>
           <div class="partner-card">
             <h3>DPA Dance</h3>
-            <p>A fun, inclusive resource for bringing students and classrooms together through movement.</p>
-            <p class="partner-status">Approved resource link coming soon.</p>
+            <p>Brings students together through fun, inclusive movement. <span class="partner-status">Approved link coming soon.</span></p>
           </div>
         </div>
       </div>
@@ -561,9 +551,8 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <p class="footer-tagline"><strong>Seven Families. One Community.</strong></p>
-      <p>Building Community Through Unity.</p>
-      <p class="footer-credit">Built by Catholic Student Leadership &amp; H4. <span class="footer-note">(Final attribution and partner links pending organizational approval.)</span></p>
+      <p class="footer-tagline"><strong>Seven Families. One Community.</strong> · Building Community Through Unity.</p>
+      <p class="footer-credit">Built by Catholic Student Leadership &amp; H4. <span class="footer-note">(Final attribution, photo consent and partner links pending approval.)</span></p>
     </div>
   </footer>
 </body>
